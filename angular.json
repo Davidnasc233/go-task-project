@@ -33,6 +33,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/projeto-go-task/",
               "budgets": [
                 {
                   "type": "initial",
