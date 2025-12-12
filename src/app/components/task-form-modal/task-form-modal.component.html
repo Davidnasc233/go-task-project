@@ -1,0 +1,31 @@
+<form action="" class="rounded-xl overflow-hidden bg-white max-w-96 mx-auto" [formGroup]="taskForm" (ngSubmit)="onFormSubmit()">
+  <div class="flex items-center gap-1 border-b border-[#e5e7eb] p-4">
+    <img src="images/icon-new-task.svg" alt="">
+    <h1 class="font-semibold text-lg">{{ (_data.mode === "create" ? 'Criar' : 'Editar') + ' Tarefa' }}</h1>
+    <img src="images/icon-close.svg" class="ml-auto cursor-pointer" alt="" (click)="closeModal()">
+  </div>
+  <div class="flex flex-col p-4 gap-5">
+    <div>
+      <p class="font-semibold text-sm mb-2">Nome</p>
+      <input class="border border-[#d1d5db] rounded-lg text-sm font-light p-3 w-full text-[#89919F]" type="text" placeholder="Descreva o que deverá ser feito" formControlName="name">
+      @if (taskForm.get('name')?.touched && taskForm.get('name')?.invalid) {
+        <p class="font-semibold text-sm text-red-500">O campo é obrigatório e precisa ter no mínimo 10 caracteres.</p>
+      }
+    </div>
+    <div>
+      <p class="font-semibold text-sm mb-2">Descrição</p>
+      <input class="border border-[#d1d5db] rounded-lg text-sm font-light p-3 w-full text-[#89919F]" type="text" placeholder="Adicione mais detalhes sobre a tarefa" formControlName="description">
+      @if (taskForm.get('description')?.touched && taskForm.get('description')?.invalid) {
+      <p class="font-semibold text-sm text-red-500">O campo é obrigatório e precisa ter no mínimo 10 caracteres.</p>
+    }
+    </div>
+  </div>
+  <div class="flex gap-2 border-t border-[#e5e7eb] p-4 justify-end">
+    <button class="font-semibold bg-[#FAFAFA] px-4 py-3 rounded-xl text-sm cursor-pointer active:translate-y-1 transition-transform duration-75" (click)="closeModal()">
+      Cancelar
+    </button>
+    <button class="{{ `px-4 py-3 rounded-xl font-semibold text-white text-sm cursor-pointer ${ taskForm.invalid ? 'bg-[#d7d8d8]' : 'bg-[#2a89ef] shadow-md shadow-blue-500/50 active:translate-y-1 transition-transform duration-75' }` }}" type="submit" [disabled]="taskForm.invalid">
+      {{ _data.mode === "create" ? 'Criar uma Tarefa' : 'Salvar alterações' }}
+    </button>
+  </div>
+</form>

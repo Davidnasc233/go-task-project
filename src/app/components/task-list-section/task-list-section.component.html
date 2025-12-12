@@ -1,0 +1,79 @@
+@let todoTasks = (this._taskService.todoTasks | async) ?? [];
+@let doingTasks = (this._taskService.doingTasks | async) ?? [];
+@let doneTasks = (this._taskService.doneTasks | async) ?? [];
+
+@let noTasksCreated = todoTasks.length === 0 && doingTasks.length === 0 && doneTasks.length === 0;
+
+<div class="p-3 mb-6 flex overflow-x-auto scrollbar-hidden justify-between" cdkDropListGroup>
+  <!-- A fazer Column -->
+  <div class="min-w-60 flex-1 px-6 py-3 flex flex-col gap-6"
+  id="to-do-column"
+    cdkDropList
+    #todoListCdkDropList="cdkDropList"
+    [cdkDropListData]="todoTasks"
+    [cdkDropListConnectedTo]="[doingListCdkDropList, doneListCdkDropList]"
+    (cdkDropListDropped)="onCardDrop($event)"
+  >
+    <div class="flex items-center gap-1 py-2 border-b border-[#d1d5db]">
+      <h1 class="font-bold text-lg">A fazer</h1>
+      <span class="bg-black text-xs font-semibold text-white rounded-xl py-1 px-2">{{ todoTasks.length }}</span>
+    </div>
+    <div class="flex flex-col gap-4">
+      @for (todotask of todoTasks; track todotask.id) {
+        <div>
+          <app-task-card cdkDrag [cdkDragData]="todotask"></app-task-card>
+        </div>
+      }
+    </div>
+  </div>
+  
+  <!-- Fazendo Column -->
+  <div class="min-w-60 flex-1 px-6 py-3 flex flex-col gap-6"
+  id="doing-column"
+    cdkDropList
+    #doingListCdkDropList="cdkDropList"
+    [cdkDropListData]="doingTasks"
+    [cdkDropListConnectedTo]="[todoListCdkDropList, doneListCdkDropList]"
+    (cdkDropListDropped)="onCardDrop($event)"
+  >
+    <div class="flex items-center gap-1 py-2 border-b border-[#d1d5db]">
+      <h1 class="font-bold text-lg">Fazendo</h1>
+        <span class="bg-[#ff850A] text-xs font-semibold text-white rounded-xl py-1 px-2">{{ doingTasks.length }}</span>
+      </div>
+    <div class="flex flex-col gap-4">
+      @for (doingTask of doingTasks; track doingTask.id) {
+        <div>
+          <app-task-card cdkDrag [cdkDragData]="doingTask"></app-task-card>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Concluído Column -->
+  <div class="min-w-60 flex-1 px-6 py-3 flex flex-col gap-6"
+  id="done-column"
+    cdkDropList
+    #doneListCdkDropList="cdkDropList"
+    [cdkDropListData]="doneTasks"
+    [cdkDropListConnectedTo]="[doingListCdkDropList, doingListCdkDropList]"
+    (cdkDropListDropped)="onCardDrop($event)"
+  >
+    <div class="flex items-center gap-1 py-2 border-b border-[#d1d5db]">
+      <h1 class="font-bold text-lg">Concluído</h1>
+      <span class="bg-[#15be78] text-xs font-semibold text-white rounded-xl py-1 px-2">{{ doneTasks.length }}</span>
+    </div>
+    <div class="flex flex-col gap-4">
+      @for (doneTask of doneTasks; track doneTask.id) {
+        <div>
+          <app-task-card cdkDrag [cdkDragData]="doneTask"></app-task-card>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+@if (noTasksCreated) {
+  <div class="bg-[#FAFAFA] px-5 py-3 rounded-sm border-l-4 border-black">
+    <p class="text-[#9ca3af] font-semibold text-lg">Nenhuma tarefa disponível no momento.</p>
+  </div>
+}
