@@ -44,6 +44,7 @@ export class ModalControllerService {
   openTaskCommentsModal() {
     return this._dialog.open(TaskCommentsModalComponent, {
       ...this.modalSizeOptions,
+      disableClose: true,
     });
   }
 }

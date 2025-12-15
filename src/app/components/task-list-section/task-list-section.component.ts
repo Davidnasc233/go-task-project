@@ -25,7 +25,6 @@ import { TaskStatusEnum } from '../../enums/task-status.enum';
 })
 
 export class TaskListSectionComponent {
-
   readonly _taskService = inject(TaskService);
 
   ngOnInit() {

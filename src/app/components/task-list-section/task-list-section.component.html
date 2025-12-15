@@ -21,7 +21,7 @@
     <div class="flex flex-col gap-4">
       @for (todotask of todoTasks; track todotask.id) {
         <div>
-          <app-task-card cdkDrag [cdkDragData]="todotask"></app-task-card>
+          <app-task-card cdkDrag [cdkDragData]="todotask" [task]="todotask"></app-task-card>
         </div>
       }
     </div>
@@ -43,7 +43,7 @@
     <div class="flex flex-col gap-4">
       @for (doingTask of doingTasks; track doingTask.id) {
         <div>
-          <app-task-card cdkDrag [cdkDragData]="doingTask"></app-task-card>
+          <app-task-card cdkDrag [cdkDragData]="doingTask" [task]="doingTask"></app-task-card>
         </div>
       }
     </div>
@@ -65,7 +65,7 @@
     <div class="flex flex-col gap-4">
       @for (doneTask of doneTasks; track doneTask.id) {
         <div>
-          <app-task-card cdkDrag [cdkDragData]="doneTask"></app-task-card>
+          <app-task-card cdkDrag [cdkDragData]="doneTask" [task]="doneTask"></app-task-card>
         </div>
       }
     </div>
