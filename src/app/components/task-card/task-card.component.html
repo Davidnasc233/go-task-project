@@ -1,9 +1,13 @@
 <div class="bg-[#fafafa] gap-3 p-3 rounded-xl cursor-grab flex flex-col">
   <div class="flex gap-1">
-    <p class="font-bold">{{ task.name }}</p>
-    <img class="self-start cursor-pointer ml-auto" src="images/icon-delete.svg" alt="">
+    <p class="font-bold" [title]="task.name">{{ 
+      task.name.length < 15  ? task.name : (task.name | slice:0:15) + '...' 
+    }}</p>
+    <img class="self-start cursor-pointer ml-auto" src="images/icon-delete.svg" alt="" (click)="onDeleteTask(task.id, task.status)">
   </div>
-    <p class="text-xs text-gray-600">{{ task.description }}</p>
+    <p class="text-xs text-gray-600" [title]="task.description">{{ 
+      task.description.length < 20 ? task.description : (task.description | slice:0:20) + '...' 
+  }}</p>  
   <div class="flex items-center gap-1">
     <img src="images/icon-comments.svg" alt="">
     <p (click)="openCommentsModal()" class="font-semibold text-xs text-[#2a89ef] underline underline-offset-2 cursor-pointer">{{ task.comments.length }} Comentários</p>

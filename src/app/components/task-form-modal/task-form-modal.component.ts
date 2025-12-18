@@ -20,10 +20,12 @@ export class TaskFormModalComponent {
   });
   
   onFormSubmit() {
-    this.closeModal();
+    if (this.taskForm.valid) {
+      this.closeModal(this.taskForm.value);
+    }
   }
 
   closeModal(formValues: ITaskFormControls | undefined = undefined) {
-    this._dialogRef.close(this.taskForm.value);
+    this._dialogRef.close(formValues);
   }
 }
